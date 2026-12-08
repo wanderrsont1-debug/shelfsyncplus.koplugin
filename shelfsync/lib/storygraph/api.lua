@@ -37,8 +37,34 @@ local StoryGraphApi = {
   settings = nil, -- Injected by main.lua
 }
 
+-- StoryGraph sends a new _storygraph_session with every response, and the
+-- ones it sent before keep working. Writing each one to disk rewrote the
+-- settings file after every request, so the newest is kept in memory and
+-- saved at most every SESSION_SAVE_INTERVAL, and when KOReader flushes its
+-- settings, suspends or closes a book (StoryGraphApi:saveSession). A crash
+-- only loses a newer session; the saved one still works.
+local SESSION_SAVE_INTERVAL = 30 * 60
+-- { value = newest session, saved = the stored session it replaces }. Ignored
+-- once the stored one changes otherwise (a login, or one entered in the menu).
+local unsaved_session
+local last_session_save = 0
+
+-- The stored session, or a newer one not saved yet.
+local function stored_session(self)
+  local stored = self.settings and self.settings:readSetting(SETTING.STORYGRAPH.SESSION_COOKIE)
+  if unsaved_session and unsaved_session.saved == stored then
+    return unsaved_session.value
+  end
+  return stored
+end
+
 local function setting_cookie(self, key, config_key)
-  local value = self.settings and self.settings:readSetting(key)
+  local value
+  if key == SETTING.STORYGRAPH.SESSION_COOKIE then
+    value = stored_session(self)
+  else
+    value = self.settings and self.settings:readSetting(key)
+  end
   if not value or value == "" then value = config_key and config[config_key] or "" end
   return value or ""
 end
@@ -108,6 +134,36 @@ end
 -- triggering a network request or the "no session cookie" warning log.
 -- remember_user_token is a supplementary refresh cookie, not itself
 -- sufficient, so only the session cookie is checked here.
+function StoryGraphApi:_refreshSession(value)
+  local stored = self.settings:readSetting(SETTING.STORYGRAPH.SESSION_COOKIE)
+  if value == stored then
+    unsaved_session = nil
+    return
+  end
+  local now = os.time()
+  -- Also when the clock's been put back since.
+  if now - last_session_save >= SESSION_SAVE_INTERVAL or now < last_session_save then
+    unsaved_session = nil
+    last_session_save = now
+    logger.info("StoryGraph: Saving refreshed session from response")
+    self.settings:updateSetting(SETTING.STORYGRAPH.SESSION_COOKIE, value)
+  else
+    unsaved_session = { value = value, saved = stored }
+  end
+end
+
+-- Writes a refreshed session kept in memory, if any.
+function StoryGraphApi:saveSession()
+  local pending = unsaved_session
+  if not (pending and self.settings) then return end
+  unsaved_session = nil
+  if self.settings:readSetting(SETTING.STORYGRAPH.SESSION_COOKIE) == pending.saved then
+    last_session_save = os.time()
+    logger.info("StoryGraph: Saving refreshed session")
+    self.settings:updateSetting(SETTING.STORYGRAPH.SESSION_COOKIE, pending.value)
+  end
+end
+
 function StoryGraphApi:hasCredential()
   local session = setting_cookie(self, SETTING.STORYGRAPH.SESSION_COOKIE, "session_cookie")
   return session ~= ""
@@ -470,8 +526,7 @@ function StoryGraphApi:request(url, method, data, custom_headers)
     if code_num and headers["set-cookie"] then
       local session_val = response_cookie(headers, "_storygraph_session")
       if session_val ~= nil and self.settings then
-        logger.info("StoryGraph: Automatically saving refreshed session from response")
-        self.settings:updateSetting(SETTING.STORYGRAPH.SESSION_COOKIE, session_val)
+        self:_refreshSession(session_val)
       end
     end
 
@@ -916,7 +971,7 @@ function StoryGraphApi:updateUserBook(book_id, status_id)
     .. " html_present=" .. tostring(html ~= nil) .. " html_length=" .. tostring(html and #html or 0))
 
   -- Handle session refresh from GET
-  local current_session = self.settings:readSetting(SETTING.STORYGRAPH.SESSION_COOKIE)
+  local current_session = stored_session(self)
   local new_cookie = get_resp_headers and get_resp_headers["set-cookie"]
   if new_cookie then
     local session_val = new_cookie:match("_storygraph_session=([^;]+)")
@@ -986,7 +1041,7 @@ function StoryGraphApi:updatePage(user_read_id, value, started_at, update_type)
     .. " html_present=" .. tostring(html ~= nil) .. " html_length=" .. tostring(html and #html or 0))
 
   -- Handle session refresh from GET
-  local current_session = self.settings:readSetting(SETTING.STORYGRAPH.SESSION_COOKIE)
+  local current_session = stored_session(self)
   local new_cookie = get_resp_headers and get_resp_headers["set-cookie"]
   if new_cookie then
     local session_val = new_cookie:match("_storygraph_session=([^;]+)")
@@ -1343,7 +1398,7 @@ function StoryGraphApi:switchEdition(from_book_id, to_book_id)
 
   -- Update session cookie if server sent a new one
   local new_cookie = get_headers and get_headers["set-cookie"]
-  local current_session = self.settings:readSetting(SETTING.STORYGRAPH.SESSION_COOKIE)
+  local current_session = stored_session(self)
   if new_cookie then
     local session_val = new_cookie:match("_storygraph_session=([^;]+)")
     if session_val then
@@ -1439,7 +1494,7 @@ function StoryGraphApi:saveReview(book_id, review_data, review_url)
   local csrf = self:extract_csrf(html)
   
   -- Handle session refresh
-  local current_session = self.settings:readSetting(SETTING.STORYGRAPH.SESSION_COOKIE)
+  local current_session = stored_session(self)
   local new_cookie = headers and headers["set-cookie"]
   if new_cookie then
     local session_val = new_cookie:match("_storygraph_session=([^;]+)")

@@ -556,12 +556,29 @@ end
 
 -- ReaderUI sends "CloseDocument" while the document is still open.
 function ShelfSyncApp:onCloseDocument()
+  self:saveSessions()
   for _, engine in pairs(self.engines) do
     engine:onDocumentClose()
   end
 end
 
+-- Writes what providers keep in memory between saves (StoryGraph's refreshed
+-- session). KOReader flushes settings before suspending, on exit and from the
+-- "Save book metadata" action.
+function ShelfSyncApp:saveSessions()
+  for _, engine in pairs(self.engines) do
+    if engine.api and engine.api.saveSession then
+      pcall(engine.api.saveSession, engine.api)
+    end
+  end
+end
+
+function ShelfSyncApp:onFlushSettings()
+  self:saveSessions()
+end
+
 function ShelfSyncApp:onSuspend()
+  self:saveSessions()
   for _, engine in pairs(self.engines) do
     engine:onSuspend()
   end
