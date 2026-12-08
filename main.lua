@@ -231,6 +231,7 @@ function ShelfSyncApp:_buildEngine(provider, settings, plugin_settings)
     wifi = wifi,
   }
   cache.provider = provider_instance
+  require("shelfsync/lib/common/sync_status").track(provider_instance, provider.label, settings)
 
   local engine = SyncEngine:new {
     label = provider.label,
@@ -650,6 +651,13 @@ function ShelfSyncApp:addToMainMenu(menu_items)
   table.insert(sub_items, {
     text = _("Providers"),
     sub_item_table = provider_items,
+  })
+
+  table.insert(sub_items, {
+    text = _("Sync status"),
+    sub_item_table_func = function()
+      return require("shelfsync/lib/common/sync_status").menuItems(self.engines, PROVIDERS)
+    end,
   })
 
   if self.ui.document then
