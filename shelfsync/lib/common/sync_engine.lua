@@ -8,6 +8,7 @@
 -- shared (StoryGraph) settings instance, since plugin-update bookkeeping is
 -- plugin-wide rather than per-provider.
 local _ = require("gettext")
+local T = require("ffi/util").template
 local DocSettings = require("docsettings")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("shelfsync/lib/common/safe_logger")
@@ -1182,8 +1183,18 @@ function SyncEngine:_sendPendingUpdate(filename)
     local current_read = reads and reads[#reads]
     local sendable = self.provider:canPushProgress(progress.update_type, filename)
     if sendable and not status.status_id and not self.provider.has_reliable_status then
-      -- e.g. a page that loaded without the user's shelf on it, so try again later.
-      logger.info(self.label .. ": Keeping queued progress - the book's status couldn't be read")
+      -- e.g. a page that loaded without the user's shelf on it, so try again
+      -- later, but not forever (see PendingUpdates:progressUnreadable).
+      if pending_updates:progressUnreadable(filename, update) then
+        logger.info(self.label .. ": Dropping queued progress - the book's status couldn't be read after several tries")
+        UIManager:show(Notification:new {
+          text = T(_("%1: gave up sending the progress queued for %2, as its status there couldn't be read."),
+            self.label, filename:match("([^/]+)%.[^./]+$") or filename),
+          timeout = 8,
+        })
+      else
+        logger.info(self.label .. ": Keeping queued progress - the book's status couldn't be read")
+      end
     elseif not sendable or status.status_id ~= STATUS.READING or not (current_read or self.provider.allows_new_read)
         or progress.value < self.provider:getRemoteProgress(status, progress.update_type, filename) then
       logger.info(self.label .. ": Dropping queued progress - can't be sent, or the book isn't being read there"

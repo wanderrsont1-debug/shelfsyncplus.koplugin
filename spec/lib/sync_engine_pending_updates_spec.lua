@@ -1855,6 +1855,30 @@ describe("SyncEngine pending updates", function()
       assert.is_nil(pending(settings))
     end)
 
+    -- ShelfSync Plus: a provider whose lookups can miss the status (StoryGraph)
+    -- kept such progress and retried it on every start for 4 weeks.
+    it("gives up on queued progress whose status stays unreadable, after 5 tries over a day", function()
+      local reliable = HardcoverProvider.has_reliable_status
+      HardcoverProvider.has_reliable_status = false
+      local ok, err = pcall(function()
+        remote.id, remote.status_id = nil, nil
+        queue(settings, FILE, 50)
+        goOnline()
+        for _ = 1, 5 do flushFromFileBrowser() end
+        -- Still kept: not a day yet.
+        assert.are.equal(5, pending(settings).progress.unreadable_tries)
+
+        local now = os.time() + 25 * 3600
+        stub(os, "time", function() return now end)
+        flushFromFileBrowser()
+        assert.is_nil(pending(settings))
+        assert.are.same({}, calls.updatePage)
+        assert.matches("gave up sending the progress", shown[#shown], 1, true)
+      end)
+      HardcoverProvider.has_reliable_status = reliable
+      if not ok then error(err, 0) end
+    end)
+
     it("drops queued progress that can't be converted without a page count, rather than retrying it", function()
       settings:updateBookSetting(FILE, { _delete = { "pages" } })
       queue(settings, FILE, 50)

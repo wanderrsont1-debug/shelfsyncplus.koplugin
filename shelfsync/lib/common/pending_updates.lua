@@ -14,6 +14,12 @@ local MAX_AGE = 28 * 24 * 3600 -- 4 weeks, as KOSyncQueue
 -- apart, so a passing problem, e.g. Goodreads' bot check, doesn't use them all.
 local DATE_TRIES = 3
 local DATE_RETRY_INTERVAL = 3600
+-- Queued progress for a book whose status the provider answered without
+-- (StoryGraph, when its page didn't show it) is kept for later, but given up
+-- on after this many such tries, at least UNREADABLE_MIN_AGE apart from the
+-- first. Before, it was tried on every start and wake-up for 4 weeks.
+local UNREADABLE_TRIES = 5
+local UNREADABLE_MIN_AGE = 24 * 3600
 
 local PendingUpdates = {}
 PendingUpdates.__index = PendingUpdates
@@ -196,6 +202,44 @@ function PendingUpdates:clearFinishedElsewhere(filename, book_id)
     end
   end
   if changed then save(file, updates) end
+end
+
+-- Records a try at filename's queued progress that found the book's status
+-- unreadable. Returns whether the progress was given up on, and dropped.
+function PendingUpdates:progressUnreadable(filename, sent)
+  local file, updates = self:_load()
+  local update = updates[filename]
+  local progress = update and update.progress
+  if not progress or (sent and sent.progress and progress.queued_at ~= sent.progress.queued_at) then
+    return false
+  end
+
+  local now = os.time()
+  progress.unreadable_tries = (progress.unreadable_tries or 0) + 1
+  progress.unreadable_since = progress.unreadable_since or now
+  local given_up = progress.unreadable_tries >= UNREADABLE_TRIES
+    and (now - progress.unreadable_since >= UNREADABLE_MIN_AGE or now < progress.unreadable_since)
+  if given_up then
+    update.progress = nil
+    updates[filename] = update.finished_at and update or nil
+  end
+  save(file, updates)
+  return given_up
+end
+
+-- Every queued update, by filename, as stored. For showing the queue.
+function PendingUpdates:all()
+  local _, updates = self:_load()
+  return updates
+end
+
+-- Drops every queued update. Returns how many books had one.
+function PendingUpdates:clearAll()
+  local file, updates = self:_load()
+  local count = 0
+  for _ in pairs(updates) do count = count + 1 end
+  if count > 0 then save(file, {}) end
+  return count
 end
 
 -- Records a failed attempt, so other books go first next time.
