@@ -1,0 +1,1398 @@
+# Portuguese (Brazil) translation of ShelfSync Plus.
+# Regenerate the template with xgettext (see README) and merge with msgmerge.
+msgid ""
+msgstr ""
+"Project-Id-Version: ShelfSync Plus\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: main.lua
+msgid "A mandatory update is required due to StoryGraph/Goodreads API changes. Please update the plugin to continue."
+msgstr "É necessária uma atualização obrigatória por causa de mudanças na API do StoryGraph/Goodreads. Atualize o plugin para continuar."
+
+#: main.lua
+msgid "ShelfSync: Update progress for all linked books"
+msgstr "ShelfSync: atualizar o progresso de todos os livros vinculados"
+
+#: main.lua
+msgid ": "
+msgstr ""
+
+#: main.lua
+msgid "Hardcover OAuth permissions changed. You have been signed out of OAuth; sign in again from Hardcover > Account (OAuth / API Token) to authorize the current permissions. Your API token fallback is unchanged."
+msgstr "As permissões OAuth do Hardcover mudaram. Você saiu do OAuth; entre de novo em Hardcover > Conta (OAuth / token de API) para autorizar as permissões atuais. O token de API reserva não mudou."
+
+#: main.lua
+msgid "StoryGraph: Mandatory update available (Ignored)"
+msgstr "StoryGraph: atualização obrigatória disponível (ignorada)"
+
+#: main.lua
+msgid "Unable to update reading progress: No book active"
+msgstr "Não foi possível atualizar o progresso de leitura: nenhum livro aberto"
+
+#: main.lua
+msgid "Unable to update reading progress: Book has not been linked to any provider"
+msgstr "Não foi possível atualizar o progresso de leitura: o livro não está vinculado a nenhum serviço"
+
+#: main.lua shelfsync/lib/common/sync_engine.lua
+msgid "Trying to sync progress to "
+msgstr ""
+
+#: main.lua shelfsync/lib/common/sync_engine.lua
+msgid "Progress updated on "
+msgstr ""
+
+#: main.lua shelfsync/lib/common/sync_engine.lua
+msgid "Unable to update reading progress on "
+msgstr ""
+
+#: main.lua
+msgid "You finished this book! Would you like to submit a review?"
+msgstr "Você terminou este livro! Quer enviar uma resenha?"
+
+#: main.lua shelfsync/lib/common/review_menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Review"
+msgstr "Resenha"
+
+#: main.lua
+msgid "Providers"
+msgstr "Serviços"
+
+#: main.lua
+msgid "Sync status"
+msgstr "Status da sincronização"
+
+#: main.lua
+msgid "Settings"
+msgstr "Configurações"
+
+#: main.lua
+msgid "About"
+msgstr "Sobre"
+
+#: main.lua
+msgid "ShelfSync Plus"
+msgstr "ShelfSync Plus"
+
+#: shelfsync/lib/common/base_provider.lua
+msgid "ID"
+msgstr "ID"
+
+#: shelfsync/lib/common/base_provider.lua
+msgid "ISBN"
+msgstr "ISBN"
+
+#: shelfsync/lib/common/base_provider.lua
+msgid "Title"
+msgstr "Título"
+
+#: shelfsync/lib/common/base_provider.lua
+msgid "Manual"
+msgstr "Manual"
+
+#: shelfsync/lib/common/base_provider.lua
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: shelfsync/lib/common/base_provider.lua
+msgid "Linked book (%1): %2"
+msgstr "Livro vinculado (%1): %2"
+
+#: shelfsync/lib/common/base_provider.lua
+msgid "Couldn't search "
+msgstr ""
+
+#: shelfsync/lib/common/base_provider.lua shelfsync/lib/common/sync_engine.lua
+msgid "Linked to: "
+msgstr ""
+
+#: shelfsync/lib/common/constants/providers.lua
+msgid "Your StoryGraph session has expired. Syncing is paused.\n\nTo fix it:\n1. Log in to app.thestorygraph.com in a browser\n2. Open dev tools (F12) > Application/Storage > Cookies > app.thestorygraph.com\n3. Copy '_storygraph_session' and 'remember_user_token' values\n4. In KOReader: StoryGraph menu > Settings > Account (Cookies & Tokens), paste each one in\n\nRe-enable syncing afterwards from the StoryGraph menu."
+msgstr "Sua sessão do StoryGraph expirou. A sincronização está pausada.\n\nPara resolver:\n1. Entre em app.thestorygraph.com num navegador\n2. Abra as ferramentas de desenvolvedor (F12) > Application/Storage > Cookies > app.thestorygraph.com\n3. Copie os valores de '_storygraph_session' e 'remember_user_token'\n4. No KOReader: menu StoryGraph > Configurações > Conta (cookies e tokens), cole cada um\n\nDepois, reative a sincronização no menu do StoryGraph."
+
+#: shelfsync/lib/common/constants/providers.lua
+msgid "Your Hardcover OAuth session or API token is invalid or has expired. Syncing is paused.\n\nTo fix it, sign in again from Hardcover > Account (OAuth / API Token), or update the API token fallback there.\n\nRe-enable syncing afterwards from the Hardcover menu."
+msgstr "Sua sessão OAuth ou o token de API do Hardcover é inválido ou expirou. A sincronização está pausada.\n\nPara resolver, entre de novo em Hardcover > Conta (OAuth / token de API), ou atualize ali o token de API reserva.\n\nDepois, reative a sincronização no menu do Hardcover."
+
+#: shelfsync/lib/common/constants/providers.lua
+msgid "Your Goodreads session has expired or is invalid. Syncing is paused.\n\nTo fix it:\n1. Log in to goodreads.com in a browser\n2. Open dev tools (F12) > Network tab, reload the page\n3. Click any request to www.goodreads.com, find \"Cookie\" under Request Headers\n4. Right-click it > Copy Value, and paste the whole thing into Goodreads menu > Settings > Account (Cookie)\n\nRe-enable syncing afterwards from the Goodreads menu."
+msgstr "Sua sessão do Goodreads expirou ou é inválida. A sincronização está pausada.\n\nPara resolver:\n1. Entre em goodreads.com num navegador\n2. Abra as ferramentas de desenvolvedor (F12) > aba Network e recarregue a página\n3. Clique em qualquer requisição para www.goodreads.com e encontre \"Cookie\" em Request Headers\n4. Clique com o botão direito > Copy Value e cole tudo em menu Goodreads > Configurações > Conta (cookie)\n\nDepois, reative a sincronização no menu do Goodreads."
+
+#: shelfsync/lib/common/constants/providers.lua
+msgid "Your Fable session has expired or is invalid. Syncing is paused.\n\nTo fix it:\nGo to Fable menu > Account, and log in again with your Fable email and password.\n\nRe-enable syncing afterwards from the Fable menu."
+msgstr "Sua sessão do Fable expirou ou é inválida. A sincronização está pausada.\n\nPara resolver:\nVá em menu Fable > Conta e entre de novo com seu e-mail e senha do Fable.\n\nDepois, reative a sincronização no menu do Fable."
+
+#: shelfsync/lib/common/constants/providers.lua
+msgid "Your Pagebound session has expired or is invalid. Syncing is paused.\n\nTo fix it:\nOpen ShelfSync Plus > Providers > Pagebound > Account and log in again with your Pagebound email and password.\n\nRe-enable syncing afterwards from the Pagebound menu."
+msgstr "Sua sessão do Pagebound expirou ou é inválida. A sincronização está pausada.\n\nPara resolver:\nAbra ShelfSync Plus > Serviços > Pagebound > Conta e entre de novo com seu e-mail e senha do Pagebound.\n\nDepois, reative a sincronização no menu do Pagebound."
+
+#: shelfsync/lib/common/constants/providers.lua
+msgid "Your LibraryThing session has expired or is invalid. Syncing is paused.\n\nTo fix it:\nUse ShelfSync Plus > Providers > LibraryThing > Account > Sign in with LibraryThing, or enter its session cookies under Account > Session cookies (or in shelfsync_config.lua).\n\nRe-enable syncing afterwards from the LibraryThing menu."
+msgstr "Sua sessão do LibraryThing expirou ou é inválida. A sincronização está pausada.\n\nPara resolver:\nUse ShelfSync Plus > Serviços > LibraryThing > Conta > Entrar com o LibraryThing, ou informe os cookies de sessão em Conta > Cookies de sessão (ou no shelfsync_config.lua).\n\nDepois, reative a sincronização no menu do LibraryThing."
+
+#: shelfsync/lib/common/menu.lua
+msgid "Auto sync by edition pages"
+msgstr "Sincronizar automaticamente pelas páginas da edição"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Always track progress by default"
+msgstr "Sempre acompanhar o progresso por padrão"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Sync immediately when opening a book"
+msgstr "Sincronizar assim que abrir um livro"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Sync only when a reading session ends"
+msgstr "Sincronizar só no fim da sessão de leitura"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Record just one progress update per reading session, with your final position, instead of updating at each time, percentage or page threshold.\n\nThe update is sent when you close the book or put the device to sleep. There's no minimum to reach: progress is recorded whenever it has moved on since the last sync, even by a few pages. Nothing is sent if it hasn't changed, so there are no duplicate or zero-progress entries. \"Sync immediately when opening a book\" has no effect while this is on."
+msgstr "Registra uma única atualização de progresso por sessão de leitura, com a sua posição final, em vez de atualizar a cada intervalo de tempo, porcentagem ou número de páginas.\n\nA atualização é enviada quando você fecha o livro ou põe o aparelho para dormir. Não há mínimo: o progresso é registrado sempre que avançou desde a última sincronização, mesmo que poucas páginas. Nada é enviado se não mudou, então não há registros repetidos ou sem progresso. \"Sincronizar assim que abrir um livro\" não tem efeito enquanto esta opção estiver ligada."
+
+#: shelfsync/lib/common/menu.lua
+msgid "Update periodically"
+msgstr "Atualizar periodicamente"
+
+#: shelfsync/lib/common/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Save"
+msgstr "Salvar"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Set track frequency"
+msgstr "Definir a frequência"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Update by progress"
+msgstr "Atualizar pelo progresso"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Set track progress"
+msgstr "Definir o intervalo de progresso"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Update by edition pages"
+msgstr "Atualizar pelas páginas da edição"
+
+#: shelfsync/lib/common/menu.lua
+msgid "No page count for this book's linked edition — falling back to progress %"
+msgstr "A edição vinculada deste livro não tem número de páginas — usando o progresso em %"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Set track pages"
+msgstr "Definir o intervalo de páginas"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Automatically link by provider identifier"
+msgstr "Vincular automaticamente pelo identificador do serviço"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Automatically link by ISBN"
+msgstr "Vincular automaticamente pelo ISBN"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Automatically link by title and author"
+msgstr "Vincular automaticamente por título e autor"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Never link automatically: "
+msgstr "Nunca vincular automaticamente: "
+
+#: shelfsync/lib/common/menu.lua
+msgid "none"
+msgstr "nenhum"
+
+#: shelfsync/lib/common/menu.lua
+msgid "File types (e.g. cbz, cbr for manga and comics) that are never linked automatically, by any method. They can still be linked by hand with \"Link book\"."
+msgstr "Tipos de arquivo (por exemplo cbz e cbr, de mangás e quadrinhos) que nunca são vinculados automaticamente, por nenhum método. Eles ainda podem ser vinculados à mão com \"Vincular livro\"."
+
+#: shelfsync/lib/common/menu.lua
+msgid "Never link these file types automatically"
+msgstr "Nunca vincular estes tipos de arquivo automaticamente"
+
+#: shelfsync/lib/common/menu.lua
+msgid "File extensions, separated by commas. Leave empty to link every file type."
+msgstr "Extensões de arquivo, separadas por vírgulas. Deixe vazio para vincular todos os tipos."
+
+#: shelfsync/lib/common/menu.lua shelfsync/lib/common/review_menu.lua
+#: shelfsync/lib/common/ui/journal_dialog.lua
+#: shelfsync/lib/common/ui/search_dialog.lua shelfsync/lib/fable/menu.lua
+#: shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/device_auth_dialog.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Ignore version blocks"
+msgstr "Ignorar bloqueios de versão"
+
+#: shelfsync/lib/common/menu.lua
+msgid "ShelfSync: Version block ignored. Sync enabled."
+msgstr "ShelfSync: bloqueio de versão ignorado. Sincronização ativada."
+
+#: shelfsync/lib/common/menu.lua
+msgid "ShelfSync: Version block active. Sync disabled."
+msgstr "ShelfSync: bloqueio de versão ativo. Sincronização desativada."
+
+#: shelfsync/lib/common/menu.lua
+msgid "Show version alert dialog"
+msgstr "Mostrar aviso de versão"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Version check frequency"
+msgstr "Frequência da verificação de versão"
+
+#: shelfsync/lib/common/menu.lua
+msgid "day(s)"
+msgstr "dia(s)"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Set version check frequency"
+msgstr "Definir a frequência da verificação de versão"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Progress tracking settings"
+msgstr "Configurações do acompanhamento de progresso"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Auto Book Link"
+msgstr "Vínculo automático de livros"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Enable wifi on demand"
+msgstr "Ligar o Wi-Fi quando precisar"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Confirm changes to book read status"
+msgstr "Confirmar mudanças no status de leitura"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Include location info in regular notes"
+msgstr "Incluir a localização nas notas comuns"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Verbose logging"
+msgstr "Log detalhado"
+
+#: shelfsync/lib/common/menu.lua
+msgid "Plugin Updates"
+msgstr "Atualizações do plugin"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "disabled"
+msgstr "desativado"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "not logged in"
+msgstr "sem login"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "not linked"
+msgstr "não vinculado"
+
+#: shelfsync/lib/common/review_menu.lua shelfsync/lib/storygraph/menu.lua
+msgid "Set"
+msgstr "Definir"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Set rating"
+msgstr "Dar nota"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Set a star rating from 0 to 5 in quarter-star steps.\n\nWhen submitted, each provider handles the rating as follows:\n- Hardcover: round down to a half star\n- LibraryThing: round down to a half star\n- Pagebound: round down to a half star\n- StoryGraph, Fable and Goodreads: exact value (quarter-star precision)"
+msgstr "Dê uma nota de 0 a 5 estrelas, em passos de um quarto de estrela.\n\nAo enviar, cada serviço trata a nota assim:\n- Hardcover: arredonda para baixo, para meia estrela\n- LibraryThing: arredonda para baixo, para meia estrela\n- Pagebound: arredonda para baixo, para meia estrela\n- StoryGraph, Fable e Goodreads: valor exato (precisão de um quarto de estrela)"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Your review"
+msgstr "Sua resenha"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "What stayed with you about this book?"
+msgstr "O que ficou com você deste livro?"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Save draft"
+msgstr "Salvar rascunho"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "No providers selected -- review not submitted."
+msgstr "Nenhum serviço selecionado -- resenha não enviada."
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "The provider did not confirm the review was saved."
+msgstr "O serviço não confirmou que a resenha foi salva."
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Review submitted!"
+msgstr "Resenha enviada!"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Review failed for:"
+msgstr "A resenha falhou em:"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Your draft is saved. Reopen Review to retry the failed providers."
+msgstr "Seu rascunho está salvo. Abra Resenha de novo para tentar outra vez nos serviços que falharam."
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "No rating"
+msgstr "Sem nota"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Write a review…"
+msgstr "Escrever uma resenha…"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Edit review"
+msgstr "Editar resenha"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Share with"
+msgstr "Compartilhar com"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Close"
+msgstr "Fechar"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Submit review"
+msgstr "Enviar resenha"
+
+#: shelfsync/lib/common/review_menu.lua
+msgid "Open a book to submit a review."
+msgstr "Abra um livro para enviar uma resenha."
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "%1: not signed in, so this book isn't syncing. Sign in under ShelfSync Plus > Providers > %1 > Account."
+msgstr "%1: sem login, então este livro não está sincronizando. Entre em ShelfSync Plus > Serviços > %1 > Conta."
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Progress tracking enabled"
+msgstr "Acompanhamento de progresso ativado"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Progress tracking disabled"
+msgstr "Acompanhamento de progresso desativado"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Fetching position from "
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Could not fetch position from "
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid " shows no progress recorded yet."
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Jump"
+msgstr "Ir"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Progress updated"
+msgstr "Progresso atualizado"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Unable to update reading progress"
+msgstr "Não foi possível atualizar o progresso de leitura"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Could not fetch book information from "
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid " syncing re-enabled"
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid ", so reading progress isn't syncing.\n\nMark it as Currently Reading?"
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Mark as Reading"
+msgstr "Marcar como Lendo"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Ignore"
+msgstr "Ignorar"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Marked as Currently Reading"
+msgstr "Marcado como Lendo"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Failed to update status on "
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid " is disabled"
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Sync is disabled for this book"
+msgstr "A sincronização está desativada para este livro"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid " doesn't keep reading progress"
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Book is not currently marked as reading on "
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "No active reading session found on "
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Progress update cancelled"
+msgstr "Atualização de progresso cancelada"
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "%1: gave up sending the progress queued for %2, as its status there couldn't be read."
+msgstr "%1: desisti de enviar o progresso na fila de %2, porque o status dele lá não pôde ser lido."
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid " status saved"
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "Failed to fetch book information from "
+msgstr ""
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid ": Add note"
+msgstr ""
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "never"
+msgstr "nunca"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "just now"
+msgstr "agora mesmo"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1 min ago"
+msgstr "há %1 min"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1 h ago"
+msgstr "há %1 h"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1 days ago"
+msgstr "há %1 dias"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "not signed in"
+msgstr "sem login"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "sign-in rejected, sign in again"
+msgstr "login recusado, entre de novo"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "paused: mandatory update"
+msgstr "pausado: atualização obrigatória"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "unknown"
+msgstr "desconhecido"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "page %1"
+msgstr "página %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "progress %1"
+msgstr "progresso %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "finished %1"
+msgstr "terminado em %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "queued %1"
+msgstr "na fila %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "status unreadable %1×"
+msgstr "status ilegível %1×"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "last sent %1"
+msgstr "último envio %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1 queued"
+msgstr "%1 na fila"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "State: %1"
+msgstr "Estado: %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "syncing"
+msgstr "sincronizando"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Last sent: %1"
+msgstr "Último envio: %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Queue: empty"
+msgstr "Fila: vazia"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Queue (%1):"
+msgstr "Fila (%1):"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1: queue sent"
+msgstr "%1: fila enviada"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1: %2 sent, %3 still queued"
+msgstr "%1: %2 enviado(s), %3 ainda na fila"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1: couldn't send the queue now, it'll be tried again later"
+msgstr "%1: não foi possível enviar a fila agora; vou tentar de novo mais tarde"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Drop %1 update(s) waiting to be sent to %2? They won't be sent."
+msgstr "Descartar %1 atualização(ões) esperando envio para %2? Elas não serão enviadas."
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Drop"
+msgstr "Descartar"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Details"
+msgstr "Detalhes"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Send queued updates now (%1)"
+msgstr "Enviar a fila agora (%1)"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Clear queued updates (%1)"
+msgstr "Limpar a fila (%1)"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Not signed in: %1"
+msgstr "Sem login: %1"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "No provider is turned on"
+msgstr "Nenhum serviço está ligado"
+
+#: shelfsync/lib/common/ui/dialog_manager.lua
+msgid "Saving progress to "
+msgstr ""
+
+#: shelfsync/lib/common/ui/dialog_manager.lua
+msgid "Failed to update "
+msgstr ""
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Your selection ("
+msgstr ""
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Save anyway"
+msgstr "Salvar mesmo assim"
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Progress: "
+msgstr ""
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Page: "
+msgstr ""
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Set progress"
+msgstr "Definir progresso"
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Set current progress"
+msgstr "Definir o progresso atual"
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Percentage"
+msgstr "Porcentagem"
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Page"
+msgstr "Página"
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "Set date"
+msgstr "Definir data"
+
+#: shelfsync/lib/common/ui/journal_dialog.lua
+msgid "The date format is year, month, day."
+msgstr "O formato da data é ano, mês, dia."
+
+#: shelfsync/lib/common/ui/search_dialog.lua
+msgid "Search"
+msgstr "Pesquisar"
+
+#: shelfsync/lib/common/ui/update_double_spin_widget.lua
+msgid "Default values: %1%3 %4 %2%3"
+msgstr "Valores padrão: %1%3 %4 %2%3"
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Fable: "
+msgstr ""
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Fable"
+msgstr "Fable"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid "Enabled"
+msgstr "Ativado"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid "Link book"
+msgstr "Vincular livro"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/pagebound/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Automatically track progress"
+msgstr "Acompanhar o progresso automaticamente"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid "Update status"
+msgstr "Atualizar status"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/pagebound/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Jump to linked book position"
+msgstr "Ir para a posição do livro vinculado"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Account"
+msgstr "Conta"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid " "
+msgstr ""
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid " Remove"
+msgstr ""
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Update progress: Page %1 / %2"
+msgstr "Atualizar progresso: página %1 / %2"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/goodreads/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Update progress: %1%"
+msgstr "Atualizar progresso: %1%"
+
+#: shelfsync/lib/fable/menu.lua
+msgid "How Fable login works"
+msgstr "Como funciona o login no Fable"
+
+#: shelfsync/lib/fable/menu.lua
+msgid "This plugin logs in directly with your Fable email and password using Firebase authentication.\n\nThe access/refresh token pair Fable's own login returns (the same thing its official app keeps) refreshes itself automatically from then on. Your password is also cached on this device -- encrypted at rest where possible -- so that if the refresh token itself ever dies, the plugin can silently log back in instead of asking you to retype it. If you change your Fable password, just log in again here once; \"Log out\" below clears everything this plugin has cached."
+msgstr "Este plugin entra diretamente com seu e-mail e senha do Fable, usando a autenticação do Firebase.\n\nO par de tokens de acesso e renovação que o login do Fable devolve (o mesmo que o app oficial guarda) se renova sozinho a partir daí. Sua senha também fica guardada neste aparelho -- criptografada quando possível -- para que, se o token de renovação deixar de funcionar, o plugin entre de novo sem pedir que você a digite. Se você mudar a senha do Fable, entre de novo aqui uma vez; \"Sair\" abaixo apaga tudo o que este plugin guardou."
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Logged in as: "
+msgstr ""
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/pagebound/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Log in"
+msgstr "Entrar"
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Fable Login"
+msgstr "Login no Fable"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/pagebound/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Email"
+msgstr "E-mail"
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid "Password"
+msgstr "Senha"
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Logging in to Fable..."
+msgstr "Entrando no Fable..."
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Logged in to Fable"
+msgstr "Conectado ao Fable"
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Fable login failed: "
+msgstr ""
+
+#: shelfsync/lib/fable/menu.lua shelfsync/lib/librarything/menu.lua
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Log out"
+msgstr "Sair"
+
+#: shelfsync/lib/fable/menu.lua
+msgid "Log out of Fable on this device?"
+msgstr "Sair do Fable neste aparelho?"
+
+#: shelfsync/lib/fable/provider.lua
+msgid "Linked, but couldn't check the book's status on Fable, so it wasn't marked as Currently Reading automatically. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível verificar o status do livro no Fable, então ele não foi marcado como Lendo automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/fable/provider.lua
+msgid "Linked, but couldn't automatically mark the book as Currently Reading on Fable. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível marcar o livro como Lendo no Fable automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: "
+msgstr ""
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads"
+msgstr "Goodreads"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Account (Cookie)"
+msgstr "Conta (cookie)"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "How to get your cookie"
+msgstr "Como obter o seu cookie"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads has no login API, so this plugin reuses your browser's session cookie.\n\n1. Log in to goodreads.com in a browser\n2. Open dev tools (F12) > Network tab, then reload the page\n3. Click any request to www.goodreads.com and find \"Cookie\" under Request Headers\n4. Right-click it > Copy Value, and paste the whole thing into \"Goodreads Cookie\" below\n\nGoodreads accounts are linked through Amazon, so this cookie is a large bundle rather than a single value -- copy the entire header, not just one part of it. It expires periodically; you'll get a warning here when that happens, just repeat these steps."
+msgstr "O Goodreads não tem API de login, então este plugin reaproveita o cookie de sessão do seu navegador.\n\n1. Entre em goodreads.com num navegador\n2. Abra as ferramentas de desenvolvedor (F12) > aba Network e recarregue a página\n3. Clique em qualquer requisição para www.goodreads.com e encontre \"Cookie\" em Request Headers\n4. Clique com o botão direito > Copy Value e cole tudo em \"Cookie do Goodreads\" abaixo\n\nAs contas do Goodreads são ligadas pela Amazon, então esse cookie é um pacote grande e não um valor só -- copie o cabeçalho inteiro, não só uma parte. Ele expira de tempos em tempos; você recebe um aviso aqui quando isso acontecer, é só repetir estes passos."
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads Cookie"
+msgstr "Cookie do Goodreads"
+
+#: shelfsync/lib/goodreads/menu.lua shelfsync/lib/hardcover/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid " (set)"
+msgstr " (definido)"
+
+#: shelfsync/lib/goodreads/menu.lua shelfsync/lib/hardcover/menu.lua
+#: shelfsync/lib/storygraph/menu.lua
+msgid " (not set)"
+msgstr " (não definido)"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "The full 'Cookie' request header value from a logged-in browser session. See \"How to get your cookie\" above."
+msgstr "O valor completo do cabeçalho 'Cookie' de uma sessão logada no navegador. Veja \"Como obter o seu cookie\" acima."
+
+#: shelfsync/lib/goodreads/menu.lua shelfsync/lib/librarything/menu.lua
+msgid "Test connection"
+msgstr "Testar conexão"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Check that your Goodreads session works. If a Cookie Auto-Refresh URL is set,\nthe plugin tries it when the cookie is missing or expired."
+msgstr "Verifica se a sua sessão do Goodreads funciona. Se houver uma URL de renovação automática do cookie,\no plugin a usa quando o cookie falta ou expirou."
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Testing Goodreads connection…"
+msgstr "Testando a conexão com o Goodreads…"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: connection OK (cookie refreshed)"
+msgstr "Goodreads: conexão OK (cookie renovado)"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: connection OK (user %1)"
+msgstr "Goodreads: conexão OK (usuário %1)"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: connection OK"
+msgstr "Goodreads: conexão OK"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: no network connection"
+msgstr "Goodreads: sem conexão de rede"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: no session cookie or Cookie Auto-Refresh URL is configured"
+msgstr "Goodreads: nenhum cookie de sessão nem URL de renovação automática configurados"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: session expired. Replace the cookie or check the configured refresher."
+msgstr "Goodreads: a sessão expirou. Troque o cookie ou verifique o renovador configurado."
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: AWS WAF blocked the request. The cookie refresher could not clear the challenge."
+msgstr "Goodreads: o AWS WAF bloqueou a requisição. O renovador de cookie não conseguiu passar pelo desafio."
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: could not confirm an active session from the response."
+msgstr "Goodreads: não foi possível confirmar uma sessão ativa pela resposta."
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Goodreads: connection failed"
+msgstr "Goodreads: a conexão falhou"
+
+#: shelfsync/lib/goodreads/menu.lua shelfsync/lib/librarything/menu.lua
+msgid "connection failed"
+msgstr "a conexão falhou"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Cookie Auto-Refresh URL"
+msgstr "URL de renovação automática do cookie"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid " (optional)"
+msgstr " (opcional)"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Optional. A configured refresher can provide the first cookie when the Goodreads Cookie above is blank, and can replace a cookie Goodreads rejects.\n\nRun the small local helper (see the separate goodreads-cookie-refresher repo) to keep a real logged-in browser alive on your home network and hand out fresh cookies automatically. Point this at its base address, e.g. http://192.168.1.50:5080 -- no path needed, just leave blank to disable."
+msgstr "Opcional. Um renovador configurado pode fornecer o primeiro cookie quando o Cookie do Goodreads acima estiver vazio, e pode trocar um cookie que o Goodreads recusar.\n\nRode o pequeno programa auxiliar local (veja o repositório separado goodreads-cookie-refresher) para manter um navegador logado na sua rede de casa e entregar cookies novos automaticamente. Informe aqui o endereço base dele, por exemplo http://192.168.1.50:5080 -- sem caminho; deixe vazio para desativar."
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Cookie Auto-Refresh Token"
+msgstr "Token da renovação automática do cookie"
+
+#: shelfsync/lib/goodreads/menu.lua
+msgid "Only needed if the refresher's REFRESHER_AUTH_TOKEN is set in its .env -- must match exactly. Leave blank if you didn't set one there."
+msgstr "Só é necessário se REFRESHER_AUTH_TOKEN estiver definido no .env do renovador -- precisa ser idêntico. Deixe vazio se você não definiu um lá."
+
+#: shelfsync/lib/goodreads/provider.lua
+msgid "Linked, but couldn't check the book's status on Goodreads, so it wasn't marked as Currently Reading automatically. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível verificar o status do livro no Goodreads, então ele não foi marcado como Lendo automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/goodreads/provider.lua
+msgid "Linked, but couldn't automatically mark the book as Currently Reading on Goodreads. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível marcar o livro como Lendo no Goodreads automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/hardcover/device_auth_dialog.lua
+msgid "Could not start sign-in"
+msgstr "Não foi possível iniciar o login"
+
+#: shelfsync/lib/hardcover/device_auth_dialog.lua
+msgid "Hardcover sign-in was denied"
+msgstr "O login no Hardcover foi negado"
+
+#: shelfsync/lib/hardcover/device_auth_dialog.lua
+msgid "Hardcover sign-in code expired"
+msgstr "O código de login do Hardcover expirou"
+
+#: shelfsync/lib/hardcover/device_auth_dialog.lua
+msgid "Go to:\n%1\n\nand enter this code:\n\n%2\n\nWaiting for approval…"
+msgstr "Acesse:\n%1\n\ne digite este código:\n\n%2\n\nAguardando aprovação…"
+
+#: shelfsync/lib/hardcover/device_auth_dialog.lua
+msgid "Show QR code"
+msgstr "Mostrar QR code"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Hardcover: "
+msgstr ""
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Hardcover"
+msgstr "Hardcover"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Suggest a book"
+msgstr "Sugerir um livro"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Account (OAuth / API Token)"
+msgstr "Conta (OAuth / token de API)"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Update page: %1 of %2"
+msgstr "Atualizar página: %1 de %2"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Set page"
+msgstr "Definir página"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Set current page"
+msgstr "Definir a página atual"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Add a note"
+msgstr "Adicionar uma nota"
+
+#: shelfsync/lib/hardcover/menu.lua shelfsync/lib/storygraph/menu.lua
+msgid "Set Rating"
+msgstr "Dar nota"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Set status visibility"
+msgstr "Definir a visibilidade do status"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "How Hardcover authentication works"
+msgstr "Como funciona a autenticação no Hardcover"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Sign in with Hardcover using the device code shown by ShelfSync.\nOAuth is used whenever you are signed in. The API token below is used as a fallback when OAuth is signed out.\n\nAfter adding an OAuth permission, sign in again here so this device receives an updated grant.\n\nTo use an API token instead, create one at hardcover.app/account/api and paste it below. The token remains on this device and can be regenerated from the same page."
+msgstr "Entre no Hardcover usando o código de dispositivo que o ShelfSync mostra.\nO OAuth é usado sempre que você estiver conectado. O token de API abaixo é usado como reserva quando o OAuth está desconectado.\n\nDepois que uma permissão OAuth for adicionada, entre de novo aqui para que este aparelho receba a autorização atualizada.\n\nPara usar um token de API, crie um em hardcover.app/account/api e cole abaixo. O token fica neste aparelho e pode ser gerado de novo na mesma página."
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Signed in with Hardcover (OAuth)"
+msgstr "Conectado ao Hardcover (OAuth)"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Sign in with Hardcover (OAuth)"
+msgstr "Entrar com o Hardcover (OAuth)"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Signed in to Hardcover"
+msgstr "Conectado ao Hardcover"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Hardcover did not return an access token"
+msgstr "O Hardcover não devolveu um token de acesso"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Hardcover sign-in failed: "
+msgstr ""
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Sign out of Hardcover OAuth"
+msgstr "Sair do OAuth do Hardcover"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Sign out of Hardcover OAuth on this device? Your API token fallback will be kept."
+msgstr "Sair do OAuth do Hardcover neste aparelho? O token de API reserva será mantido."
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Signed out of OAuth. The configured API token is now in use."
+msgstr "Você saiu do OAuth. O token de API configurado está em uso agora."
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Signed out of Hardcover"
+msgstr "Você saiu do Hardcover"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Hardcover API Token fallback"
+msgstr "Token de API reserva do Hardcover"
+
+#: shelfsync/lib/hardcover/menu.lua
+msgid "Used when OAuth is signed out. See \"How Hardcover authentication works\" above."
+msgstr "Usado quando o OAuth está desconectado. Veja \"Como funciona a autenticação no Hardcover\" acima."
+
+#: shelfsync/lib/hardcover/oauth_client.lua
+msgid "Contacting Hardcover…"
+msgstr "Contatando o Hardcover…"
+
+#: shelfsync/lib/hardcover/provider.lua
+msgid "Error fetching to-read list"
+msgstr "Erro ao buscar a lista de leitura"
+
+#: shelfsync/lib/hardcover/provider.lua
+msgid "Linked, but couldn't check the book's status on Hardcover, so it wasn't marked as Currently Reading automatically. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível verificar o status do livro no Hardcover, então ele não foi marcado como Lendo automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/hardcover/provider.lua
+msgid "Linked, but couldn't automatically mark the book as Currently Reading on Hardcover. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível marcar o livro como Lendo no Hardcover automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "enable LibraryThing first"
+msgstr "ative o LibraryThing primeiro"
+
+#: shelfsync/lib/librarything/menu.lua shelfsync/lib/pagebound/menu.lua
+msgid "log in first"
+msgstr "entre primeiro"
+
+#: shelfsync/lib/librarything/menu.lua shelfsync/lib/pagebound/menu.lua
+msgid "update ShelfSync to continue"
+msgstr "atualize o ShelfSync para continuar"
+
+#: shelfsync/lib/librarything/menu.lua shelfsync/lib/pagebound/menu.lua
+msgid "link this book first"
+msgstr "vincule este livro primeiro"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "LibraryThing: "
+msgstr ""
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "LibraryThing"
+msgstr "LibraryThing"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Automatically sync status (%1)"
+msgstr "Sincronizar o status automaticamente (%1)"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Automatically sync status"
+msgstr "Sincronizar o status automaticamente"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Marks the book as Read on LibraryThing when you finish it in KOReader: sets today's finished date and moves it to the collection chosen under \"Read books go to\". LibraryThing doesn't track reading progress, so nothing is sent while reading."
+msgstr "Marca o livro como Lido no LibraryThing quando você o termina no KOReader: define a data de hoje como data de término e o move para a coleção escolhida em \"Livros lidos vão para\". O LibraryThing não acompanha o progresso de leitura, então nada é enviado durante a leitura."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Read books go to: %1"
+msgstr "Livros lidos vão para: %1"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "The LibraryThing collection a book is put in when it's marked as Read, after which it's taken out of Currently reading and To read."
+msgstr "A coleção do LibraryThing em que o livro é colocado quando marcado como Lido; depois disso ele sai de Lendo e de Para ler."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Books not on LibraryThing: %1"
+msgstr "Livros que não estão no LibraryThing: %1"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "don't search"
+msgstr "não pesquisar"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "When \"Link book\" finds no LibraryThing work, it searches this book source instead, as LibraryThing's \"Add books\" page does. Picking a result adds that edition to your library, which puts the book on LibraryThing."
+msgstr "Quando \"Vincular livro\" não encontra a obra no LibraryThing, ele pesquisa nesta fonte de livros, como faz a página \"Add books\" do LibraryThing. Escolher um resultado adiciona essa edição à sua biblioteca, o que coloca o livro no LibraryThing."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Takes the book out of Currently reading and To read. It stays in your library, with its reading dates."
+msgstr "Tira o livro de Lendo e de Para ler. Ele continua na sua biblioteca, com as datas de leitura."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Don't search other sources"
+msgstr "Não pesquisar em outras fontes"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Refresh the list from LibraryThing"
+msgstr "Atualizar a lista pelo LibraryThing"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Gets your collections from LibraryThing again, e.g. after adding one there."
+msgstr "Busca de novo as suas coleções no LibraryThing, por exemplo depois de criar uma lá."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Getting your LibraryThing collections..."
+msgstr "Buscando as suas coleções do LibraryThing..."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "couldn't get your collections"
+msgstr "não foi possível buscar as suas coleções"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Sign in with LibraryThing"
+msgstr "Entrar com o LibraryThing"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Sign in with your LibraryThing username and password. ShelfSync caches your password to sign in again if the session expires, encrypted at rest when possible. The unofficial endpoint may change, and the password is sent in an HTTPS URL."
+msgstr "Entre com seu usuário e senha do LibraryThing. O ShelfSync guarda a senha, criptografada quando possível, para entrar de novo se a sessão expirar. O endereço usado não é oficial e pode mudar, e a senha é enviada numa URL HTTPS."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "LibraryThing Sign In"
+msgstr "Login no LibraryThing"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Username"
+msgstr "Usuário"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Sign in"
+msgstr "Entrar"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Signing in to LibraryThing..."
+msgstr "Entrando no LibraryThing..."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Signed in to LibraryThing"
+msgstr "Conectado ao LibraryThing"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "LibraryThing sign-in failed: "
+msgstr "O login no LibraryThing falhou: "
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "unknown error"
+msgstr "erro desconhecido"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "How to sign in"
+msgstr "Como entrar"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Sign in with your LibraryThing username and password, or use the session cookies from a browser signed in to librarything.com. ShelfSync caches your password to sign in again if the session expires, encrypted at rest when possible. Sign-in sends it in an HTTPS URL. Log out clears the cached password.\n\nOnly three cookies are needed: cookie_userid, cookie_usernum and cookie_userchecksum. To copy them from a browser:\n- run the fetch-cookies helper from ShelfSync's releases with \"--service librarything\", and copy the shelfsync_config.lua it writes into the plugin's folder, or\n- open the browser's dev tools (F12) > Application/Storage > Cookies > www.librarything.com, and enter the three under \"Session cookies\" as cookie_userid=...; cookie_usernum=...; cookie_userchecksum=...\n\nThe sign-in endpoint is unofficial and may change.\n\nlibrarything.com is protected by Cloudflare, which can ask a browser to prove it isn't a bot. ShelfSync can't do that, so if Cloudflare challenges it, syncing fails until Cloudflare lets it through again. \"Test connection\" shows whether that's happening."
+msgstr "Entre com seu usuário e senha do LibraryThing, ou use os cookies de sessão de um navegador conectado a librarything.com. O ShelfSync guarda a senha, criptografada quando possível, para entrar de novo se a sessão expirar. O login a envia numa URL HTTPS. Sair apaga a senha guardada.\n\nSó três cookies são necessários: cookie_userid, cookie_usernum e cookie_userchecksum. Para copiá-los de um navegador:\n- rode o auxiliar fetch-cookies das versões do ShelfSync com \"--service librarything\" e copie o shelfsync_config.lua que ele gera para a pasta do plugin, ou\n- abra as ferramentas de desenvolvedor do navegador (F12) > Application/Storage > Cookies > www.librarything.com e informe os três em \"Cookies de sessão\" como cookie_userid=...; cookie_usernum=...; cookie_userchecksum=...\n\nO endereço de login não é oficial e pode mudar.\n\nO librarything.com é protegido pelo Cloudflare, que pode pedir que o navegador prove que não é um robô. O ShelfSync não consegue fazer isso, então, se o Cloudflare o desafiar, a sincronização falha até o Cloudflare liberar de novo. \"Testar conexão\" mostra se isso está acontecendo."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Session cookies (%1)"
+msgstr "Cookies de sessão (%1)"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Session cookies (not set)"
+msgstr "Cookies de sessão (não definidos)"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "LibraryThing session cookies"
+msgstr "Cookies de sessão do LibraryThing"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Paste the cookie_userid, cookie_usernum and cookie_userchecksum cookies from a browser signed in to librarything.com. Any other cookies are ignored."
+msgstr "Cole os cookies cookie_userid, cookie_usernum e cookie_userchecksum de um navegador conectado a librarything.com. Outros cookies são ignorados."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "LibraryThing session saved"
+msgstr "Sessão do LibraryThing salva"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Those aren't LibraryThing's session cookies. cookie_userid, cookie_usernum and cookie_userchecksum are all needed."
+msgstr "Esses não são os cookies de sessão do LibraryThing. São necessários os três: cookie_userid, cookie_usernum e cookie_userchecksum."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Testing LibraryThing connection..."
+msgstr "Testando a conexão com o LibraryThing..."
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "LibraryThing: connection OK (%1)"
+msgstr "LibraryThing: conexão OK (%1)"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "Log out of LibraryThing on this device?"
+msgstr "Sair do LibraryThing neste aparelho?"
+
+#: shelfsync/lib/librarything/menu.lua
+msgid "The LibraryThing session in shelfsync_config.lua is still used. Remove it from that file to log out."
+msgstr "A sessão do LibraryThing no shelfsync_config.lua continua sendo usada. Remova-a desse arquivo para sair."
+
+#: shelfsync/lib/librarything/provider.lua
+msgid "Couldn't add the book to LibraryThing: "
+msgstr "Não foi possível adicionar o livro ao LibraryThing: "
+
+#: shelfsync/lib/librarything/provider.lua
+msgid "Linked, but couldn't check the book's status on LibraryThing, so it wasn't added to Currently reading automatically. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível verificar o status do livro no LibraryThing, então ele não foi adicionado a Lendo automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/librarything/provider.lua
+msgid "Linked, but couldn't add the book to Currently reading on LibraryThing. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível adicionar o livro a Lendo no LibraryThing. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "enable Pagebound first"
+msgstr "ative o Pagebound primeiro"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Pagebound: "
+msgstr ""
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Pagebound"
+msgstr "Pagebound"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Automatically track progress (%1)"
+msgstr "Acompanhar o progresso automaticamente (%1)"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Update progress or add forum note: Page %1 / %2"
+msgstr "Atualizar progresso ou adicionar nota no fórum: página %1 / %2"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Update progress or add forum note: %1%"
+msgstr "Atualizar progresso ou adicionar nota no fórum: %1%"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "How Pagebound login works"
+msgstr "Como funciona o login no Pagebound"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "This plugin signs in with your Pagebound email and password through Firebase, then exchanges that session for a Pagebound API token. Firebase refresh tokens renew automatically. Your password is cached on this device -- encrypted at rest where possible -- so the plugin can re-authenticate if the refresh token stops working. If you change your Pagebound password, log in again here; \"Log out\" clears the credentials cached by this plugin."
+msgstr "Este plugin entra com seu e-mail e senha do Pagebound pelo Firebase e depois troca essa sessão por um token de API do Pagebound. Os tokens de renovação do Firebase se renovam sozinhos. Sua senha fica guardada neste aparelho -- criptografada quando possível -- para que o plugin possa se autenticar de novo se o token de renovação parar de funcionar. Se você mudar a senha do Pagebound, entre de novo aqui; \"Sair\" apaga as credenciais guardadas por este plugin."
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Saved account: "
+msgstr ""
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Pagebound Login"
+msgstr "Login no Pagebound"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Checking your Pagebound credentials..."
+msgstr "Verificando suas credenciais do Pagebound..."
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Connecting to Pagebound (the first connection can take a minute)..."
+msgstr "Conectando ao Pagebound (a primeira conexão pode levar um minuto)..."
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Logged in to Pagebound"
+msgstr "Conectado ao Pagebound"
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Pagebound login failed: "
+msgstr ""
+
+#: shelfsync/lib/pagebound/menu.lua
+msgid "Log out of Pagebound on this device?"
+msgstr "Sair do Pagebound neste aparelho?"
+
+#: shelfsync/lib/pagebound/provider.lua
+msgid "Linked, but couldn't check the book's status on Pagebound, so it wasn't added to Currently Reading automatically. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível verificar o status do livro no Pagebound, então ele não foi adicionado a Lendo automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/pagebound/provider.lua
+msgid "Linked, but couldn't add the book to Currently Reading on Pagebound. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível adicionar o livro a Lendo no Pagebound. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "StoryGraph: "
+msgstr ""
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "StoryGraph"
+msgstr "StoryGraph"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Account (Cookies & Tokens)"
+msgstr "Conta (cookies e tokens)"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Owned"
+msgstr "Tenho"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Favorite"
+msgstr "Favorito"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Fetching existing review..."
+msgstr "Buscando a resenha existente..."
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "StoryGraph Login"
+msgstr "Login no StoryGraph"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Logging in to StoryGraph..."
+msgstr "Entrando no StoryGraph..."
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Logged in to StoryGraph"
+msgstr "Conectado ao StoryGraph"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "StoryGraph login failed: "
+msgstr ""
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "How to get your cookies"
+msgstr "Como obter os seus cookies"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Use \"Log in\" above to sign in with your email and password. Your password is not stored. If StoryGraph blocks the login request, you can import cookies from a browser session instead.\n\n1. Log in to app.thestorygraph.com in a browser\n2. Open dev tools (F12) > Application/Storage tab > Cookies > app.thestorygraph.com\n3. Copy the value of '_storygraph_session' into \"StoryGraph Session Cookie\" below\n4. Copy the value of 'remember_user_token' into \"StoryGraph Remember Token\" below (only present if you ticked \"Remember me\" at login)\n\nThe session cookie expires periodically (StoryGraph, not this plugin, decides when). You'll get a warning here when that happens - log in again or repeat these steps."
+msgstr "Use \"Entrar\" acima para entrar com seu e-mail e senha. A senha não é guardada. Se o StoryGraph bloquear o login, você pode importar os cookies de uma sessão do navegador.\n\n1. Entre em app.thestorygraph.com num navegador\n2. Abra as ferramentas de desenvolvedor (F12) > aba Application/Storage > Cookies > app.thestorygraph.com\n3. Copie o valor de '_storygraph_session' para \"Cookie de sessão do StoryGraph\" abaixo\n4. Copie o valor de 'remember_user_token' para \"Token 'lembrar de mim' do StoryGraph\" abaixo (só existe se você marcou \"Remember me\" ao entrar)\n\nO cookie de sessão expira de tempos em tempos (quem decide é o StoryGraph, não este plugin). Você recebe um aviso aqui quando isso acontecer - entre de novo ou repita estes passos."
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "StoryGraph Session Cookie"
+msgstr "Cookie de sessão do StoryGraph"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Value of the '_storygraph_session' cookie from a logged-in browser session. See \"How to get your cookies\" above."
+msgstr "Valor do cookie '_storygraph_session' de uma sessão logada no navegador. Veja \"Como obter os seus cookies\" acima."
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "StoryGraph Remember Token"
+msgstr "Token 'lembrar de mim' do StoryGraph"
+
+#: shelfsync/lib/storygraph/menu.lua
+msgid "Value of the 'remember_user_token' cookie from a logged-in browser session. See \"How to get your cookies\" above."
+msgstr "Valor do cookie 'remember_user_token' de uma sessão logada no navegador. Veja \"Como obter os seus cookies\" acima."
+
+#: shelfsync/lib/storygraph/provider.lua
+msgid "StoryGraph: Cannot link to an Audio edition. Please select a text-based edition."
+msgstr "StoryGraph: não é possível vincular a uma edição em áudio. Escolha uma edição em texto."
+
+#: shelfsync/lib/storygraph/provider.lua
+msgid "Linked, but couldn't check the book's status on StoryGraph, so it wasn't marked as Currently Reading automatically. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível verificar o status do livro no StoryGraph, então ele não foi marcado como Lendo automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/lib/storygraph/provider.lua
+msgid "Linked, but couldn't automatically mark the book as Currently Reading on StoryGraph. Use \"Update status\" to set it manually."
+msgstr "Vinculado, mas não foi possível marcar o livro como Lendo no StoryGraph automaticamente. Use \"Atualizar status\" para definir à mão."
+
+#: shelfsync/vendor/covermenu.lua
+msgid "Unignore cover"
+msgstr "Deixar de ignorar a capa"
+
+#: shelfsync/vendor/covermenu.lua
+msgid "Ignore cover"
+msgstr "Ignorar a capa"
+
+#: shelfsync/vendor/covermenu.lua
+msgid "Unignore metadata"
+msgstr "Deixar de ignorar os metadados"
+
+#: shelfsync/vendor/covermenu.lua
+msgid "Ignore metadata"
+msgstr "Ignorar os metadados"
+
+#: shelfsync/vendor/covermenu.lua
+msgid "Refresh cached book information"
+msgstr "Atualizar as informações do livro em cache"
+
+#: shelfsync/vendor/covermenu.lua
+msgid "Extract and cache book information"
+msgstr "Extrair e guardar as informações do livro"
+
+#: shelfsync/vendor/listmenu.lua
+msgid "Finished"
+msgstr "Concluído"
+
+#: shelfsync/vendor/listmenu.lua
+msgid "On hold"
+msgstr "Em espera"
+
+#: shelfsync/vendor/listmenu.lua
+msgid "%1 % of %2 pages"
+msgstr "%1 % de %2 páginas"
+
+#: shelfsync/vendor/listmenu.lua
+msgid "%1 et al."
+msgstr "%1 et al."
+
+#: shelfsync/vendor/listmenu.lua
+msgid "(no book information: %1)"
+msgstr "(sem informações do livro: %1)"
+
+#: shelfsync/vendor/listmenu.lua
+msgid "(deleted)"
+msgstr "(apagado)"
+
+#. Built at runtime, through _(variable)
+msgid "Change edition"
+msgstr "Trocar edição"
+

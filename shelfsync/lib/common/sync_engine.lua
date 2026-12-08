@@ -79,8 +79,8 @@ function SyncEngine:_warnMissingCredential()
   if missing_credential_warned[self.label] then return end
   missing_credential_warned[self.label] = true
   UIManager:show(Notification:new {
-    text = _(self.label .. ": not signed in, so this book isn't syncing. Sign in under ShelfSync Plus > Providers > "
-      .. self.label .. " > Account."),
+    text = T(_("%1: not signed in, so this book isn't syncing. Sign in under ShelfSync Plus > Providers > %1 > Account."),
+      self.label),
     timeout = 8
   })
 end

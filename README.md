@@ -10,11 +10,29 @@ O que muda em relação ao original:
 - **StoryGraph reconhece livros lidos.** O status "Read" não era lido, o que travava a fila e podia devolver o livro para "Currently Reading".
 - **Tela "Sync status"** (ShelfSync Plus → Sync status): se cada serviço está sincronizando ou por que não, quando enviou algo pela última vez e o que está na fila, com opções para enviar a fila agora ou limpá-la.
 - **A fila não fica presa:** um progresso cujo status não pode ser lido sai da fila depois de 5 tentativas em pelo menos um dia, com aviso.
+- **Em português.** Com o KOReader em português, o plugin também fica: menus, avisos e textos de ajuda (`l10n/`).
 - **Menos gravações no Kindle:** a sessão do StoryGraph, que muda a cada resposta, é gravada no máximo a cada 30 minutos (e ao suspender ou fechar o livro), em vez de a cada requisição.
 
 Configurações, sessões OAuth e vínculos de livros são os mesmos arquivos do ShelfSync original (`koreader/settings/*sync_settings.lua`), então trocar um pelo outro não perde nada. **Não deixe os dois instalados ao mesmo tempo:** os dois sincronizariam cada livro.
 
 A checagem de versão continua consultando o repositório original. Se o autor publicar uma atualização obrigatória (mudança na API do StoryGraph/Goodreads), o fork também bloqueia a sincronização: é a hora de trazer as mudanças do original.
+
+## Tradução
+
+As traduções ficam em `l10n/`, fora dos arquivos do original, para não atrapalhar o merge semanal:
+
+- `l10n/pt_BR.po`: os textos fixos (formato gettext).
+- `l10n/pt_BR.lua`: padrões para os textos que o plugin monta antes de traduzir, como `"Progress updated on " .. serviço`.
+- `shelfsync/lib/common/l10n.lua` carrega os dois no início do `main.lua`, sem substituir nenhuma tradução do próprio KOReader.
+
+Quando o original trouxer textos novos, atualize o `.po` e traduza o que aparecer vazio:
+
+```sh
+xgettext --language=Lua --keyword=_ --from-code=UTF-8 --no-wrap -o /tmp/shelfsync.pot main.lua $(find shelfsync -name '*.lua')
+msgmerge --update --no-wrap l10n/pt_BR.po /tmp/shelfsync.pot
+```
+
+Alguns textos do original não passam pela tradução (por exemplo "Remove current book status?") e continuam em inglês.
 
 ## Trazer as atualizações do original
 

@@ -1,5 +1,7 @@
 local _ = require("gettext")
 local DataStorage = require("datastorage")
+-- Before the plugin's other modules, as some translate texts as they load.
+pcall(function() require("shelfsync/lib/common/l10n").install() end)
 
 -- Migration: merge the legacy storygraph_config.lua / hardcover_config.lua
 -- files into a single shelfsync_config.lua. Very old installs (pre-Hardcover
