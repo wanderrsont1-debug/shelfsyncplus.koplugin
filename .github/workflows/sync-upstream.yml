@@ -1,0 +1,118 @@
+# ShelfSync Plus: brings the original ShelfSync's changes (Lyfts/ShelfSync,
+# branch main) into this fork's `plus` branch every week, or when run by hand
+# from the Actions tab.
+#
+# - Nothing new upstream: nothing happens.
+# - Merges cleanly and the tests pass: the merge is pushed to `plus`.
+# - A conflict, failing tests or a push that's refused (e.g. the merge changes
+#   a workflow file, which this token can't push): nothing is pushed, and an
+#   issue in this repository says what to do.
+name: Sync with original ShelfSync
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays, 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: https://github.com/Lyfts/ShelfSync.git
+      ISSUE_TITLE: Sync with original ShelfSync needs attention
+    steps:
+      - name: Checkout plus
+        uses: actions/checkout@v7
+        with:
+          ref: plus
+          fetch-depth: 0
+
+      - name: Merge upstream main
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream "$UPSTREAM"
+          git fetch --tags upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already up to date with upstream."
+            echo "result=uptodate" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          {
+            echo "summary<<EOF"
+            git log --oneline HEAD..upstream/main
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+          if git merge --no-edit upstream/main -m "Merge original ShelfSync (upstream main)"; then
+            echo "result=merged" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "files<<EOF"
+              git diff --name-only --diff-filter=U
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            git merge --abort
+            echo "result=conflict" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test release tools
+        id: tools
+        if: steps.merge.outputs.result == 'merged'
+        run: python3 -m unittest discover -s tools/tests -p "test_*.py"
+
+      - name: Run Busted
+        id: busted
+        if: steps.merge.outputs.result == 'merged'
+        uses: lunarmodules/busted@v2
+
+      - name: Push to plus
+        id: push
+        if: steps.merge.outputs.result == 'merged'
+        run: git push origin HEAD:plus
+
+      - name: Report a problem in an issue
+        if: >-
+          failure() || steps.merge.outputs.result == 'conflict'
+        env:
+          RESULT: ${{ steps.merge.outputs.result }}
+          SUMMARY: ${{ steps.merge.outputs.summary }}
+          FILES: ${{ steps.merge.outputs.files }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$RESULT" = conflict ]; then
+            what="The original's changes conflict with this fork's in:
+
+          $FILES
+
+          Merge by hand:
+
+              git fetch upstream --tags
+              git switch plus
+              git merge upstream/main
+              # fix the conflicts, then commit, run the tests and push"
+          else
+            what="The original's changes merged, but the tests failed or the push was refused (a merge that changes .github/workflows can't be pushed by this workflow). Nothing was pushed. See the run's log, then merge by hand as above."
+          fi
+          body="Run: $RUN_URL
+
+          New in the original:
+
+          $SUMMARY
+
+          $what"
+          number=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body "$body"
+          fi

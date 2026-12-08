@@ -7,12 +7,20 @@ O que muda em relação ao original:
 - **O login não some numa atualização.** O `shelfsync_config.lua` ganha uma cópia em `koreader/settings/shelfsync_config.lua`. Se a pasta do plugin for substituída, o arquivo é restaurado dessa cópia. Para sair da conta, esvazie o valor no arquivo (a cópia acompanha) ou apague as duas cópias.
 - **Aviso na tela** quando um livro vinculado não sincroniza porque falta o login, uma vez por sessão e serviço.
 - **O log diz por que um serviço está inativo:** `not signed in`, `provider disabled`, `disabled: credential rejected` ou `disabled: mandatory update`.
+- **StoryGraph reconhece livros lidos.** O status "Read" não era lido, o que travava a fila e podia devolver o livro para "Currently Reading".
+- **Tela "Sync status"** (ShelfSync Plus → Sync status): se cada serviço está sincronizando ou por que não, quando enviou algo pela última vez e o que está na fila, com opções para enviar a fila agora ou limpá-la.
+- **A fila não fica presa:** um progresso cujo status não pode ser lido sai da fila depois de 5 tentativas em pelo menos um dia, com aviso.
+- **Menos gravações no Kindle:** a sessão do StoryGraph, que muda a cada resposta, é gravada no máximo a cada 30 minutos (e ao suspender ou fechar o livro), em vez de a cada requisição.
 
 Configurações, sessões OAuth e vínculos de livros são os mesmos arquivos do ShelfSync original (`koreader/settings/*sync_settings.lua`), então trocar um pelo outro não perde nada. **Não deixe os dois instalados ao mesmo tempo:** os dois sincronizariam cada livro.
 
 A checagem de versão continua consultando o repositório original. Se o autor publicar uma atualização obrigatória (mudança na API do StoryGraph/Goodreads), o fork também bloqueia a sincronização: é a hora de trazer as mudanças do original.
 
 ## Trazer as atualizações do original
+
+Toda segunda-feira, o workflow **Sync with original ShelfSync** (aba Actions) traz as mudanças do original para o branch `plus`, roda os testes e envia. Ele também pode ser rodado à mão em Actions → Sync with original ShelfSync → Run workflow. Se houver conflito ou um teste falhar, nada é enviado e ele abre uma issue neste repositório explicando o que fazer.
+
+Para fazer à mão:
 
 ```sh
 git fetch upstream --tags
