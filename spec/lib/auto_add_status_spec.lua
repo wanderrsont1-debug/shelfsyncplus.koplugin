@@ -551,6 +551,18 @@ describe("Automatic Currently Reading after a status lookup", function()
       assert.are.equal(STATUS.FINISHED, provider.state.book_status.status_id)
     end)
 
+    -- StoryGraph's button has a ">" inside an attribute (click->status-menu#toggle).
+    -- Parsing used to stop there and read a finished book as having no status,
+    -- which then moved it back to Currently Reading.
+    it("reads a finished book from the site's real button markup", function()
+      response = { 200, '<button class="read-status-label h-[40px] w-full" data-status-menu-target="button"'
+        .. ' data-action="click->status-menu#toggle" aria-haspopup="true" aria-expanded="false"'
+        .. ' title="Book marked as read" aria-label="Book marked as read">Read</button>' }
+      provider:linkBook({ book_id = "abc", title = "Test Book" })
+      assert.are.same({}, writes)
+      assert.are.equal(STATUS.FINISHED, provider.state.book_status.status_id)
+    end)
+
     it("links without changing the status when the lookup fails", function()
       response = { 503, "" }
       assert.is_true(provider:linkBook({ book_id = "abc", title = "Test Book" }))

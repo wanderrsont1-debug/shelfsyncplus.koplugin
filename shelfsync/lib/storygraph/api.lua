@@ -645,7 +645,14 @@ function StoryGraphApi:findUserBook(book_id, user_id, is_recursion)
   -- this page's markup (unquoted data-book-id attributes, nested SVGs), so
   -- this is matched directly against the raw HTML rather than via
   -- root:select(...) -- mirrors the existing bar_pct fallback below.
-  local status_text_raw = html:match('class="read%-status%-label[^"]*"[^>]*>%s*([^<]-)%s*</button>')
+  -- The button's attributes can contain ">" (data-action="click->status-menu#toggle"),
+  -- so "[^>]*>" stopped inside the tag and captured attributes along with the label.
+  -- Labels like "Currently Reading" still matched as substrings, but "Read" became
+  -- '...aria-label="Book marked as read">read', which matched no status: finished
+  -- books read as having no status and their queued progress stayed stuck.
+  -- Take the text after the last ">" before </button> instead.
+  local status_button = html:match('class="read%-status%-label[^"]*".-</button>')
+  local status_text_raw = status_button and status_button:match('>%s*([^<>]-)%s*</button>$')
   local status_btn = status_text_raw ~= nil
   if label_pos and not status_btn then
     logger.warn("StoryGraph: DEBUG 'read-status-label' substring present but strict regex did not match it")
