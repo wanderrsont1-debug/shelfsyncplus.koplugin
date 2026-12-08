@@ -54,11 +54,34 @@ function SyncEngine:_bookSettingChanged(setting, key)
   return setting[key] ~= nil or _t.contains(_t.dig(setting, "_delete"), key)
 end
 
+-- Why this provider can't sync right now, or nil when it can.
+function SyncEngine:inactiveReason()
+  if self:isWikipediaDocument() then return "wikipedia document" end
+  if not self.settings:providerEnabled() then return "provider disabled" end
+  if not self.api:hasCredential() then return "not signed in" end
+  if not (self.enabled or self.plugin_settings:readSetting(SETTING.IGNORE_VERSION_BLOCK) == true) then
+    return "disabled: " .. (self.disabled_reason or "unknown")
+  end
+  return nil
+end
+
 function SyncEngine:isActive()
-  return not self:isWikipediaDocument()
-    and self.settings:providerEnabled()
-    and self.api:hasCredential()
-    and (self.enabled or self.plugin_settings:readSetting(SETTING.IGNORE_VERSION_BLOCK) == true)
+  return self:inactiveReason() == nil
+end
+
+-- Shown once per KOReader session and provider. Without it, a lost credential
+-- (e.g. a token deleted by a plugin update) only left "app not active" in the
+-- log while linked books silently stopped syncing.
+local missing_credential_warned = {}
+
+function SyncEngine:_warnMissingCredential()
+  if missing_credential_warned[self.label] then return end
+  missing_credential_warned[self.label] = true
+  UIManager:show(Notification:new {
+    text = _(self.label .. ": not signed in, so this book isn't syncing. Sign in under ShelfSync Plus > Providers > "
+      .. self.label .. " > Account."),
+    timeout = 8
+  })
 end
 
 function SyncEngine:isWikipediaDocument()
@@ -66,8 +89,11 @@ function SyncEngine:isWikipediaDocument()
     and Book:isWikipediaDocument(self.ui.document:getProps()) or false
 end
 
-function SyncEngine:disable()
+-- reason: why syncing stopped ("credential rejected", "mandatory update"),
+-- reported by inactiveReason() in the log.
+function SyncEngine:disable(reason)
   self.enabled = false
+  self.disabled_reason = reason
   if self.menu then
     self.menu.enabled = false
   end
@@ -388,6 +414,7 @@ function SyncEngine:onSettingsChanged(field, change, _original_value)
     if auth_setting_changed then
       if change and change ~= "" and not self.enabled then
         self.enabled = true
+        self.disabled_reason = nil
         self.menu.enabled = true
         self.api.last_auth_warning = nil
         UIManager:show(Notification:new {
@@ -1418,8 +1445,12 @@ end
 
 function SyncEngine:startReadCache()
   logger.info(self.label .. ": startReadCache triggered")
-  if not self:isActive() then
-    logger.info(self.label .. ": startReadCache aborted - app not active")
+  local inactive_reason = self:inactiveReason()
+  if inactive_reason then
+    logger.info(self.label .. ": startReadCache aborted - app not active (" .. inactive_reason .. ")")
+    if inactive_reason == "not signed in" and self.settings:bookLinked() then
+      self:_warnMissingCredential()
+    end
     return
   end
 

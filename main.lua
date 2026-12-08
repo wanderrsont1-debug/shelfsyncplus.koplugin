@@ -6,7 +6,7 @@ local DataStorage = require("datastorage")
 -- support) stored StoryGraph's session cookie in hardcover_config.lua under
 -- the same field names storygraph_config.lua uses now, so that file's
 -- content is treated as StoryGraph's rather than Hardcover's in that case.
-local plugin_dir = DataStorage:getDataDir() .. "/plugins/shelfsync.koplugin"
+local plugin_dir = DataStorage:getDataDir() .. "/plugins/shelfsyncplus.koplugin"
 local new_config = plugin_dir .. "/shelfsync_config.lua"
 
 local function loadLegacyConfig(path)
@@ -49,6 +49,56 @@ if not io.open(new_config, "r") then
     end
 end
 
+-- Keep a copy of shelfsync_config.lua in KOReader's settings directory.
+-- Updating or reinstalling the plugin (by hand or through a package manager)
+-- replaces the whole plugin folder, which silently deleted the tokens and
+-- cookies saved in this file, and syncing stopped without telling the user.
+--   * While the file exists, the copy mirrors it, so editing or clearing a
+--     value (the documented way to log out of a file-based session) carries over.
+--   * When the file is missing, it is restored from the copy.
+-- To drop a file-based session for good, clear its value instead of deleting
+-- the file, or delete both copies.
+local function readAll(path)
+    local f = io.open(path, "rb")
+    if not f then return nil end
+    local content = f:read("*a")
+    f:close()
+    return content
+end
+
+local function writeAtomic(path, content)
+    local tmp = path .. ".tmp"
+    local f = io.open(tmp, "wb")
+    if not f then return false end
+    local ok = f:write(content)
+    f:close()
+    if not ok or not os.rename(tmp, path) then
+        os.remove(tmp)
+        return false
+    end
+    return true
+end
+
+local function protectConfig()
+    local logger = require("logger")
+    local backup = DataStorage:getSettingsDir() .. "/shelfsync_config.lua"
+    local current = readAll(new_config)
+    local saved = readAll(backup)
+    if current then
+        if current ~= saved and not writeAtomic(backup, current) then
+            logger.warn("ShelfSync: could not back up shelfsync_config.lua to", backup)
+        end
+    elseif saved then
+        if writeAtomic(new_config, saved) then
+            logger.info("ShelfSync: restored shelfsync_config.lua from", backup)
+        else
+            logger.warn("ShelfSync: could not restore shelfsync_config.lua from", backup)
+        end
+    end
+end
+
+pcall(protectConfig)
+
 local Dispatcher = require("dispatcher")
 local math = require("math")
 
@@ -90,7 +140,7 @@ local ACTIONS = {
 local BROADCAST_HANDLERS = { "Note", "PullPosition" }
 
 local ShelfSyncApp = WidgetContainer:extend {
-  name = "shelfsync",
+  name = "shelfsyncplus",
   is_doc_only = false,
   state = nil,
   engines = nil,
@@ -239,7 +289,7 @@ function ShelfSyncApp:_buildEngine(provider, settings, plugin_settings)
     end
 
     if err == "Unauthorized" or (err.message and string.find(err.message, "login")) then
-      engine:disable()
+      engine:disable("credential rejected")
       UIManager:show(InfoMessage:new {
         text = provider.auth_help_text,
         icon = "notice-warning",
@@ -347,14 +397,14 @@ function ShelfSyncApp:checkForUpdates()
     self.storygraph_settings:updateSetting(SETTING.LAST_VERSION_CHECK, os.time())
 
     -- Check for mandatory update
-    local plugin_path = self.path or (DataStorage:getPluginDir() .. "/shelfsync.koplugin")
+    local plugin_path = self.path or (DataStorage:getPluginDir() .. "/shelfsyncplus.koplugin")
     local Meta = dofile(plugin_path .. "/_meta.lua")
 
     if info.api_version and Meta.api_version < info.api_version then
       -- Always mark as disabled internally if version is outdated
       self.enabled = false
       for _, engine in pairs(self.engines) do
-        engine:disable()
+        engine:disable("mandatory update")
       end
 
       if self.storygraph_settings:readSetting(SETTING.IGNORE_VERSION_BLOCK) then
@@ -619,15 +669,17 @@ function ShelfSyncApp:addToMainMenu(menu_items)
 
       UIManager:show(InfoMessage:new {
         text = [[
-ShelfSync plugin
-v]] .. version .. new_release_str .. [[
+ShelfSync Plus
+Fork of ShelfSync, based on v]] .. version .. new_release_str .. [[
 
 
 Synchronizes reading progress, notes, and status to The StoryGraph, Hardcover, Goodreads, Fable, Pagebound, and/or LibraryThing.
 
 See each service's submenu under Providers for service-specific settings.
 
-Project:
+Fork:
+github.com/wanderrsont1-debug/shelfsyncplus.koplugin
+Original project:
 github.com/Lyfts/ShelfSync]],
         face = Font:getFace("cfont", 18),
         show_icon = false,
@@ -635,8 +687,8 @@ github.com/Lyfts/ShelfSync]],
     end,
   })
 
-  menu_items.shelfsync = {
-    text = _("ShelfSync"),
+  menu_items.shelfsyncplus = {
+    text = _("ShelfSync Plus"),
     sorting_hint = "more_tools",
     sub_item_table = sub_items,
   }

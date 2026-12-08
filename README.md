@@ -1,3 +1,29 @@
+# ShelfSync Plus
+
+Fork pessoal do [ShelfSync](https://github.com/Lyfts/ShelfSync) (Lyfts, licença MIT). Tem um nome próprio (pasta `shelfsyncplus.koplugin`), então gerenciadores de pacotes como o ZenPM não o reconhecem e não o sobrescrevem numa atualização do ShelfSync.
+
+O que muda em relação ao original:
+
+- **O login não some numa atualização.** O `shelfsync_config.lua` ganha uma cópia em `koreader/settings/shelfsync_config.lua`. Se a pasta do plugin for substituída, o arquivo é restaurado dessa cópia. Para sair da conta, esvazie o valor no arquivo (a cópia acompanha) ou apague as duas cópias.
+- **Aviso na tela** quando um livro vinculado não sincroniza porque falta o login, uma vez por sessão e serviço.
+- **O log diz por que um serviço está inativo:** `not signed in`, `provider disabled`, `disabled: credential rejected` ou `disabled: mandatory update`.
+
+Configurações, sessões OAuth e vínculos de livros são os mesmos arquivos do ShelfSync original (`koreader/settings/*sync_settings.lua`), então trocar um pelo outro não perde nada. **Não deixe os dois instalados ao mesmo tempo:** os dois sincronizariam cada livro.
+
+A checagem de versão continua consultando o repositório original. Se o autor publicar uma atualização obrigatória (mudança na API do StoryGraph/Goodreads), o fork também bloqueia a sincronização: é a hora de trazer as mudanças do original.
+
+## Trazer as atualizações do original
+
+```sh
+git fetch upstream --tags
+git switch plus
+git merge upstream/main      # ou: git rebase upstream/main
+```
+
+Depois, copie a pasta para `koreader/plugins/shelfsyncplus.koplugin` no aparelho, sem `.git`, `spec`, `tools` e `.github`.
+
+---
+
 # ShelfSync for KOReader
 
 [![Latest release](https://img.shields.io/github/v/release/Lyfts/ShelfSync?style=for-the-badge&color=orange)](https://github.com/Lyfts/ShelfSync/releases/latest) [![Total downloads](https://img.shields.io/github/downloads/Lyfts/ShelfSync/total?style=for-the-badge&color=blue)](https://github.com/Lyfts/ShelfSync/releases) [![Platform](https://img.shields.io/badge/Platform-KOReader-success?style=for-the-badge&logo=koreader)](https://github.com/koreader/koreader) [![License](https://img.shields.io/github/license/Lyfts/ShelfSync?style=for-the-badge)](LICENSE)

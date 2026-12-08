@@ -137,7 +137,7 @@ Re-enable syncing afterwards from the Fable menu.]]),
     auth_help_text = _([[Your Pagebound session has expired or is invalid. Syncing is paused.
 
 To fix it:
-Open ShelfSync > Providers > Pagebound > Account and log in again with your Pagebound email and password.
+Open ShelfSync Plus > Providers > Pagebound > Account and log in again with your Pagebound email and password.
 
 Re-enable syncing afterwards from the Pagebound menu.]]),
   },
@@ -156,7 +156,7 @@ Re-enable syncing afterwards from the Pagebound menu.]]),
     auth_help_text = _([[Your LibraryThing session has expired or is invalid. Syncing is paused.
 
 To fix it:
-Use ShelfSync > Providers > LibraryThing > Account > Sign in with LibraryThing, or enter its session cookies under Account > Session cookies (or in shelfsync_config.lua).
+Use ShelfSync Plus > Providers > LibraryThing > Account > Sign in with LibraryThing, or enter its session cookies under Account > Session cookies (or in shelfsync_config.lua).
 
 Re-enable syncing afterwards from the LibraryThing menu.]]),
   },
