@@ -1396,3 +1396,31 @@ msgstr "(apagado)"
 msgid "Change edition"
 msgstr "Trocar edição"
 
+
+#: shelfsync/lib/common/sync_engine.lua
+msgid "%1 has this book further along (%2) than here (%3), so progress isn't sent. To send it anyway: ShelfSync Plus > Sync status > %1."
+msgstr "%1 tem este livro mais adiantado (%2) do que aqui (%3), então o progresso não é enviado. Para enviar mesmo assim: ShelfSync Plus > Status da sincronização > %1."
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Send this book's progress here (%1) to %2? It replaces the %3 there."
+msgstr "Enviar o progresso deste livro aqui (%1) para o %2? Isso substitui o progresso de lá (%3)."
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Send"
+msgstr "Enviar"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "%1 there, %2 here"
+msgstr "%1 lá, %2 aqui"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "This book: %1 there, %2 here. Progress isn't sent automatically until it gets past %1 here."
+msgstr "Este livro: %1 lá, %2 aqui. O progresso só volta a ser enviado automaticamente quando passar de %1 aqui."
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "Send this book's progress anyway (%1 here, %2 there)"
+msgstr "Enviar o progresso deste livro mesmo assim (%1 aqui, %2 lá)"
+
+#: shelfsync/lib/common/sync_status.lua
+msgid "This book's progress is up to date"
+msgstr "O progresso deste livro está em dia"

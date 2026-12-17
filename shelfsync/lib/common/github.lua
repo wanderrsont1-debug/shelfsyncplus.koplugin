@@ -3,7 +3,14 @@ local socketutil = require("socketutil")
 
 local VERSION = require("shelfsync_version")
 
-local META_URL = "https://raw.githubusercontent.com/Lyfts/ShelfSync/main/_meta.lua"
+-- ShelfSync Plus: this fork's own _meta.lua, not the original's. The version
+-- checked is what's installed, so the original's would offer releases this
+-- fork doesn't have yet (and installing the original alongside syncs every
+-- book twice). Its api_version would also pause syncing for a mandatory update
+-- that only exists there. sync-upstream.yml brings the original's changes,
+-- _meta.lua's version and api_version included, into `plus` once they merge
+-- and pass the tests, so this follows the original as soon as the fork does.
+local META_URL = "https://raw.githubusercontent.com/wanderrsont1-debug/shelfsyncplus.koplugin/plus/_meta.lua"
 
 -- The check runs on the UI thread every time a book is opened, so keep it
 -- short: without this it falls back to KOReader's defaults (60s per blocking
@@ -12,6 +19,9 @@ local BLOCK_TIMEOUT = 5
 local TOTAL_TIMEOUT = 10
 
 local Github = {}
+
+-- For the tests.
+Github.META_URL = META_URL
 
 -- Pulls a single "key = value" field out of a fetched _meta.lua by line,
 -- anchored to the start of the (trimmed) line so e.g. a "version" lookup
@@ -32,7 +42,7 @@ function Github:fetchVersionInfo()
   local responseBody = {}
   socketutil:set_timeout(BLOCK_TIMEOUT, TOTAL_TIMEOUT)
   local res, code, responseHeaders = http.request {
-    url = META_URL,
+    url = Github.META_URL,
     sink = socketutil.table_sink(responseBody),
   }
   socketutil:reset_timeout()

@@ -8,7 +8,17 @@ pcall(function() require("shelfsync/lib/common/l10n").install() end)
 -- support) stored StoryGraph's session cookie in hardcover_config.lua under
 -- the same field names storygraph_config.lua uses now, so that file's
 -- content is treated as StoryGraph's rather than Hardcover's in that case.
-local plugin_dir = DataStorage:getDataDir() .. "/plugins/shelfsyncplus.koplugin"
+-- ShelfSync Plus: the folder this file was loaded from, whatever it's named
+-- (e.g. "shelfsyncplus-main.koplugin", unzipped from GitHub and renamed). A
+-- fixed name made the config backup below and the legacy migration look in a
+-- folder that didn't exist, silently. The fixed path is only the fallback.
+local function ownDir()
+    local info = debug.getinfo(1, "S")
+    local source = info and info.source or ""
+    local dir = source:sub(1, 1) == "@" and source:sub(2):match("^(.*)/[^/]+$")
+    if dir and dir ~= "" then return dir end
+end
+local plugin_dir = ownDir() or (DataStorage:getDataDir() .. "/plugins/shelfsyncplus.koplugin")
 local new_config = plugin_dir .. "/shelfsync_config.lua"
 
 local function loadLegacyConfig(path)
@@ -400,7 +410,7 @@ function ShelfSyncApp:checkForUpdates()
     self.storygraph_settings:updateSetting(SETTING.LAST_VERSION_CHECK, os.time())
 
     -- Check for mandatory update
-    local plugin_path = self.path or (DataStorage:getPluginDir() .. "/shelfsyncplus.koplugin")
+    local plugin_path = self.path or plugin_dir
     local Meta = dofile(plugin_path .. "/_meta.lua")
 
     if info.api_version and Meta.api_version < info.api_version then
