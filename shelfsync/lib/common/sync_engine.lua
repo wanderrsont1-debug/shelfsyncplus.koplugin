@@ -85,6 +85,37 @@ function SyncEngine:_warnMissingCredential()
   })
 end
 
+-- ShelfSync Plus: progress the provider has further along than this device,
+-- which isn't sent automatically, so it isn't undone (e.g. read further on
+-- another device, or a page count that maps differently). Before, it was only
+-- logged, and the book silently stopped syncing until the reader caught up.
+-- Shown once per KOReader session and book, with where to send it anyway
+-- (the "Sync status" menu, see sync_status.lua).
+local remote_ahead_warned = {}
+local SyncStatus = require("shelfsync/lib/common/sync_status")
+
+-- The progress kept from being sent because the provider's is further along,
+-- for the book open now, or nil.
+function SyncEngine:remoteAhead()
+  local ahead = self.state and self.state.remote_ahead
+  local file = self.ui and self.ui.document and self.ui.document.file
+  if ahead and ahead.filename == file then return ahead end
+end
+
+function SyncEngine:_noteRemoteAhead(filename, value, remote_value, update_type)
+  self.state.remote_ahead = {
+    filename = filename, value = value, remote = remote_value, update_type = update_type,
+  }
+  local key = self.label .. "\0" .. tostring(filename)
+  if remote_ahead_warned[key] then return end
+  remote_ahead_warned[key] = true
+  UIManager:show(Notification:new {
+    text = T(_("%1 has this book further along (%2) than here (%3), so progress isn't sent. To send it anyway: ShelfSync Plus > Sync status > %1."),
+      self.label, SyncStatus.formatProgress(remote_value, update_type), SyncStatus.formatProgress(value, update_type)),
+    timeout = 8
+  })
+end
+
 function SyncEngine:isWikipediaDocument()
   return self.ui and self.ui.document
     and Book:isWikipediaDocument(self.ui.document:getProps()) or false
@@ -528,7 +559,12 @@ function SyncEngine:_handlePageUpdate(filename, value, immediate, callback, upda
   local remote_value = self.provider:getRemoteProgress(self.state.book_status, update_type)
   if not immediate and value < remote_value then
     logger.info(self.label .. ": Local progress (" .. value .. " " .. update_type .. ") is behind remote (" .. remote_value .. "). Skipping auto-update.")
+    self:_noteRemoteAhead(filename, value, remote_value, update_type)
     return
+  end
+  -- Caught up with the provider: nothing's held back any more.
+  if not immediate and self.state.remote_ahead and self.state.remote_ahead.filename == filename then
+    self.state.remote_ahead = nil
   end
 
   local reads = self.state.book_status.user_book_reads
@@ -600,6 +636,9 @@ function SyncEngine:_handlePageUpdate(filename, value, immediate, callback, upda
       -- closing the book doesn't queue it again.
       if sameBook() then
         self.state.synced_progress = { value = value, update_type = update_type, book_id = book_id, edition_id = edition_id }
+        if self.state.remote_ahead and self.state.remote_ahead.filename == filename then
+          self.state.remote_ahead = nil
+        end
         if self.state.unsent_progress == unsent or self.state.unsent_progress == earlier_unsent then
           self.state.unsent_progress = nil
         end
@@ -739,6 +778,9 @@ function SyncEngine:pageUpdateEvent(page, jumped)
         else
           self:_handlePageUpdate(self.ui.document.file, percentage)
         end
+      elseif percentage < remote_percent then
+        -- Held back the same way _handlePageUpdate holds back the time mode's.
+        self:_noteRemoteAhead(self.ui.document.file, percentage, remote_percent, "percentage")
       end
     end
   end

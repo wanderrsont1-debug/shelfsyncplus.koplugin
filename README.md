@@ -11,11 +11,13 @@ O que muda em relação ao original:
 - **Tela "Sync status"** (ShelfSync Plus → Sync status): se cada serviço está sincronizando ou por que não, quando enviou algo pela última vez e o que está na fila, com opções para enviar a fila agora ou limpá-la.
 - **A fila não fica presa:** um progresso cujo status não pode ser lido sai da fila depois de 5 tentativas em pelo menos um dia, com aviso.
 - **Em português.** Com o KOReader em português, o plugin também fica: menus, avisos e textos de ajuda (`l10n/`).
+- **Progresso mais adiantado no serviço não trava em silêncio.** Quando o serviço tem o livro mais à frente do que o aparelho (leu em outro lugar, ou a contagem de páginas não bate), o progresso não é enviado, para não voltar para trás. Antes isso só ia para o log; agora aparece um aviso uma vez por livro e sessão, e "Sync status" mostra "36% lá, 32% aqui" com a opção **Enviar o progresso deste livro mesmo assim** (pede confirmação).
+- **Funciona com outro nome de pasta.** O backup do login e a migração usam a pasta de onde o plugin foi carregado, não um caminho fixo, então uma pasta como `shelfsyncplus-main.koplugin` também funciona.
 - **Menos gravações no Kindle:** a sessão do StoryGraph, que muda a cada resposta, é gravada no máximo a cada 30 minutos (e ao suspender ou fechar o livro), em vez de a cada requisição.
 
 Configurações, sessões OAuth e vínculos de livros são os mesmos arquivos do ShelfSync original (`koreader/settings/*sync_settings.lua`), então trocar um pelo outro não perde nada. **Não deixe os dois instalados ao mesmo tempo:** os dois sincronizariam cada livro.
 
-A checagem de versão continua consultando o repositório original. Se o autor publicar uma atualização obrigatória (mudança na API do StoryGraph/Goodreads), o fork também bloqueia a sincronização: é a hora de trazer as mudanças do original.
+A checagem de versão consulta o `_meta.lua` **deste fork** (branch `plus`), não o do original. Assim, "nova versão" só aparece quando ela já chegou aqui, e uma atualização obrigatória do original (mudança na API do StoryGraph/Goodreads) só pausa a sincronização depois que o merge semanal a trouxer para o fork, junto com a correção. Antes, ela pausava esperando uma versão que só existia no original.
 
 ## Tradução
 

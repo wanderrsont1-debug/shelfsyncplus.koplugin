@@ -52,6 +52,14 @@ function SyncStatus.track(provider_instance, label, settings)
   end
 end
 
+-- A progress value as shown: "36%", or "page 120".
+function SyncStatus.formatProgress(value, update_type)
+  if update_type == "pages" then
+    return T(_("page %1"), tostring(value))
+  end
+  return tostring(value) .. "%"
+end
+
 local function ago(when)
   if not when then return _("never") end
   local seconds = os.time() - when
@@ -114,12 +122,47 @@ local function queuedUpdates(engine)
   return list
 end
 
+-- ShelfSync Plus: the progress the provider has further along than here, for
+-- the book open now, with this device's as it is now: { here, there, ahead },
+-- texts ready to show. nil when there's none (see SyncEngine:remoteAhead).
+local function remoteAhead(engine)
+  local ok, ahead = pcall(function() return engine.remoteAhead and engine:remoteAhead() end)
+  if not (ok and ahead) then return nil end
+  local here = ahead.value
+  local cur_ok, value, update_type = pcall(function() return engine:_progressValue(engine.state.page) end)
+  if cur_ok and value and update_type == ahead.update_type then here = value end
+  return {
+    here = SyncStatus.formatProgress(here, ahead.update_type),
+    there = SyncStatus.formatProgress(ahead.remote, ahead.update_type),
+    ahead = ahead,
+  }
+end
+
+local function sendAnyway(engine, touchmenu_instance)
+  local ahead = remoteAhead(engine)
+  if not ahead then return end
+  local ConfirmBox = require("ui/widget/confirmbox")
+  UIManager:show(ConfirmBox:new {
+    text = T(_("Send this book's progress here (%1) to %2? It replaces the %3 there."), ahead.here, engine.label, ahead.there),
+    ok_text = _("Send"),
+    ok_callback = function()
+      engine:onUpdateProgress(function()
+        if touchmenu_instance then touchmenu_instance:updateItems() end
+      end)
+    end,
+  })
+end
+
 local function summary(engine)
   local problem = stateProblem(engine)
   local text = engine.label .. ": " .. (problem or T(_("last sent %1"), ago(SyncStatus.lastSync(engine.label, engine.settings))))
   local queued = #queuedUpdates(engine)
   if queued > 0 then
     text = text .. " · " .. T(_("%1 queued"), queued)
+  end
+  local ahead = not problem and remoteAhead(engine)
+  if ahead then
+    text = text .. " · " .. T(_("%1 there, %2 here"), ahead.there, ahead.here)
   end
   return text
 end
@@ -132,6 +175,10 @@ local function details(engine)
       return when and (os.date("%Y-%m-%d %H:%M", when) .. " (" .. ago(when) .. ")") or _("never")
     end)()),
   }
+  local ahead = remoteAhead(engine)
+  if ahead then
+    table.insert(lines, T(_("This book: %1 there, %2 here. Progress isn't sent automatically until it gets past %1 here."), ahead.there, ahead.here))
+  end
   local queued = queuedUpdates(engine)
   if #queued == 0 then
     table.insert(lines, _("Queue: empty"))
@@ -179,7 +226,20 @@ local function providerItem(engine)
   return {
     text_func = function() return summary(engine) end,
     sub_item_table_func = function()
-      return {
+      local items = {}
+      if remoteAhead(engine) then
+        table.insert(items, {
+          text_func = function()
+            local ahead = remoteAhead(engine)
+            return ahead and T(_("Send this book's progress anyway (%1 here, %2 there)"), ahead.here, ahead.there)
+              or _("This book's progress is up to date")
+          end,
+          keep_menu_open = true,
+          enabled_func = function() return remoteAhead(engine) ~= nil and not stateProblem(engine) end,
+          callback = function(touchmenu_instance) sendAnyway(engine, touchmenu_instance) end,
+        })
+      end
+      local rest = {
         {
           text = _("Details"),
           keep_menu_open = true,
@@ -201,6 +261,8 @@ local function providerItem(engine)
           callback = function(touchmenu_instance) clearQueue(engine, touchmenu_instance) end,
         },
       }
+      for _, item in ipairs(rest) do table.insert(items, item) end
+      return items
     end,
   }
 end
